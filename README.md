@@ -18,3 +18,5 @@ Technologies Used
 - Flask – Connects the frontend and backend.
 - MongoDB – Stores user details and prediction history.
 - PyMongo – Connects Python with the MongoDB database.
+
+https://github.com/RiyaKuwar/Food-Spoilage-Prediction-Using-Machine-Learning-.git
