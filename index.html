@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Spoilage Prediction | Login & Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Application Wrapper -->
+    <div id="app">
+        <!-- Landing Page Section (New Starting Interface) -->
+        <section id="landing-section" class="view active">
+            <nav class="landing-nav">
+                <div class="nav-container">
+                    <div class="nav-logo">
+                        <div class="logo-circle">
+                            <i data-lucide="leaf"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>FoodFresh AI</h3>
+                            <p>Spoilage Analytics</p>
+                        </div>
+                    </div>
+                    <div class="nav-links">
+                        <a href="#" class="nav-link active"><i data-lucide="home"></i> Home</a>
+                        <a href="#" class="nav-link" onclick="showView('auth-section')"><i data-lucide="log-in"></i> Login</a>
+                        <a href="#" class="nav-link btn-signup" onclick="showView('auth-section')"><i data-lucide="user-plus"></i> Sign Up</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hero-section">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="ai-badge">
+                            <span class="dot-pulse"></span>
+                            Food Freshness Prediction Demo
+                        </div>
+                        <h1 class="hero-title">
+                            Predict Food <br>
+                            <span class="text-cyan">Spoilage Risk</span> <br>
+                            with Precision
+                        </h1>
+                        <p class="hero-description">
+                            Use food type and storage details to review an estimated freshness risk and make more informed food-use decisions.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn-primary" onclick="showView('auth-section')">
+                                <i data-lucide="zap"></i> Start Prediction
+                            </button>
+                            <button class="btn-secondary" onclick="showView('auth-section')">
+                                <i data-lucide="bar-chart-3"></i> View Analytics
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="visual-container">
+                            <div class="main-glow"></div>
+                            <div class="floating-elements">
+                                <!-- Status Card 1 -->
+                                <div class="float-card card-1">
+                                    <div class="icon-box purple">
+                                        <i data-lucide="brain-circuit"></i>
+                                    </div>
+                                    <div class="card-info">
+                                        <h4>Freshness Analysis</h4>
+                                        <p>Food type + storage details</p>
+                                    </div>
+                                </div>
+                                <!-- Status Card 2 -->
+                                <div class="float-card card-2">
+                                    <div class="icon-box blue">
+                                        <i data-lucide="activity"></i>
+                                    </div>
+                                    <div class="card-info">
+                                        <h4>Real-time Prediction</h4>
+                                        <p>Fast freshness estimate</p>
+                                    </div>
+                                </div>
+                                <!-- Heart/Food Icon Placeholder -->
+                                <div class="central-visual">
+                                    <div class="pulse-ring"></div>
+                                    <div class="icon-main">
+                                        <i data-lucide="leaf" class="leaf-glow"></i>
+                                    </div>
+                                </div>
+                                <!-- Bottom Badge -->
+                                <div class="float-card card-3">
+                                    <div class="check-box">
+                                        <i data-lucide="check"></i>
+                                    </div>
+                                    <div class="card-info">
+                                        <h4>Prediction Ready</h4>
+                                        <p>Check food freshness</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Stats Bottom Bar -->
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <i data-lucide="apple" aria-hidden="true"></i>
+                        <span class="stat-num text-cyan">9</span>
+                        <span class="stat-label">Food types</span>
+                    </div>
+                    <div class="stat-item">
+                        <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+                        <span class="stat-num">7</span>
+                        <span class="stat-label">Prediction inputs</span>
+                    </div>
+                    <div class="stat-item">
+                        <i data-lucide="activity" aria-hidden="true"></i>
+                        <span class="stat-num text-cyan">Risk</span>
+                        <span class="stat-label">Estimated result</span>
+                    </div>
+                    <div class="stat-item">
+                        <i data-lucide="recycle" aria-hidden="true"></i>
+                        <span class="stat-num">Less</span>
+                        <span class="stat-label">Avoidable food waste</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="project-overview" aria-labelledby="project-overview-title">
+                <div class="project-overview-heading">
+                    <span class="overview-eyebrow">ABOUT THE PROJECT</span>
+                    <h2 id="project-overview-title">Food Spoilage Prediction <span class="text-cyan">Using Machine Learning</span></h2>
+                    <p>
+                        This project demonstrates how food type and storage details can help estimate freshness risk.
+                        It is designed to support timely use and better storage choices, helping reduce avoidable food waste.
+                    </p>
+                </div>
+                <div class="overview-cards">
+                    <article class="overview-card">
+                        <div class="overview-icon"><i data-lucide="thermometer"></i></div>
+                        <h3>Consider storage conditions</h3>
+                        <p>Enter food type, temperature, humidity, and storage time for a freshness estimate.</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon"><i data-lucide="shield-alert"></i></div>
+                        <h3>Review spoilage risk</h3>
+                        <p>See an easy-to-read risk result and a reminder to use or store food promptly.</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon"><i data-lucide="recycle"></i></div>
+                        <h3>Help reduce food waste</h3>
+                        <p>Use freshness checks as a planning aid for households, kitchens, and food handling practice.</p>
+                    </article>
+                </div>
+                <p class="prototype-note">
+                    Prototype note: this demo uses a rule-based estimate, not a trained machine-learning model or food-safety test.
+                    Do not rely on the result alone to decide whether food is safe to eat.
+                </p>
+            </section>
+        </section>
+
+        <!-- Auth Section (Login/Register) -->
+        <section id="auth-section" class="view">
+            <!-- Animated Background Blobs -->
+            <div class="auth-bg-blobs">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+
+            <div class="container">
+                <div class="branding-side">
+                    <div class="overlay"></div>
+                    <div class="particles" id="particles"></div>
+                    <div class="branding-content">
+                        <div class="logo-container">
+                            <div class="logo">
+                                <i data-lucide="leaf" class="leaf-icon"></i>
+                            </div>
+                        </div>
+                        <h1 class="title">Food Freshness Analyzer</h1>
+                        <p class="tagline">Predict • Prevent • Reduce Food Waste</p>
+                        <div class="veg-container">
+                            <img src="{{ url_for('static', filename='images/fresh-vegetables.jpg') }}" alt="Fresh vegetables in a market" class="main-veg">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-side">
+                    <div class="form-wrapper">
+                        <!-- Login Form -->
+                        <div class="form-card" id="loginFormCard">
+                            <div class="auth-header">
+                                <i data-lucide="leaf" class="form-logo"></i>
+                                <h3>Welcome Back!</h3>
+                                <p>Login to continue</p>
+                            </div>
+
+                            <form id="loginFormActual">
+                                <div class="input-group">
+                                    <div class="input-field">
+                                        <i data-lucide="mail"></i>
+                                        <input type="email" placeholder="Email Address" required>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <div class="input-field">
+                                        <i data-lucide="lock"></i>
+                                        <input type="password" placeholder="Password" required>
+                                        <i data-lucide="eye" class="eye-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="form-options">
+                                    <label class="remember-me">
+                                        <input type="checkbox"> Remember Me
+                                    </label>
+                                    <a href="#" class="forgot-link">Forgot Password?</a>
+                                </div>
+                                <button type="submit" class="submit-btn primary">
+                                    <i data-lucide="log-in"></i> Login
+                                </button>
+                                <p class="switch-text">Don't have an account? <a href="#" onclick="toggleAuthMode('register')">Register</a></p>
+                                <div class="divider"><span>Or continue with</span></div>
+                                <div class="social-links">
+                                    <button type="button" class="s-btn"><img src="https://www.svgrepo.com/show/475656/google-color.svg" alt=""></button>
+                                    <button type="button" class="s-btn"><img src="https://www.svgrepo.com/show/512317/github-142.svg" alt=""></button>
+                                    <button type="button" class="s-btn"><img src="https://www.svgrepo.com/show/448239/microsoft.svg" alt=""></button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div class="form-card" id="registerFormCard" style="display: none;">
+                            <div class="auth-header">
+                                <i data-lucide="user-plus" class="form-logo"></i>
+                                <h3>Create Account</h3>
+                                <p>Join FoodFresh AI today</p>
+                            </div>
+
+                            <form id="registerFormActual">
+                                <div class="input-group">
+                                    <div class="input-field">
+                                        <i data-lucide="user"></i>
+                                        <input type="text" placeholder="Full Name" required id="regFullName">
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <div class="input-field">
+                                        <i data-lucide="mail"></i>
+                                        <input type="email" placeholder="Email Address" required id="regEmail">
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <div class="input-field">
+                                        <i data-lucide="lock"></i>
+                                        <input type="password" placeholder="Password" required id="regPassword">
+                                        <i data-lucide="eye" class="eye-icon"></i>
+                                    </div>
+                                </div>
+                                <button type="submit" class="submit-btn primary">
+                                    <i data-lucide="user-plus"></i> Create Account
+                                </button>
+                                <p class="switch-text">Already have an account? <a href="#" onclick="toggleAuthMode('login')">Login</a></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Section (Hidden by default) -->
+        <section id="dashboard-section" class="view">
+            <div class="app-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                        <div class="sidebar-header">
+                            <i data-lucide="leaf"></i>
+                            <span>Food Freshness<br>Analyzer</span>
+                        </div>
+                        <nav class="nav-menu">
+                            <a href="#" class="nav-item active" data-view="dashboard-home">
+                                <i data-lucide="layout-dashboard"></i> Dashboard
+                            </a>
+                            <a href="#" class="nav-item" data-view="predict-food">
+                                <i data-lucide="scan"></i> Predict Food
+                            </a>
+                            <a href="#" class="nav-item" data-view="history-view">
+                                <i data-lucide="history"></i> History
+                            </a>
+                            <a href="#" class="nav-item" data-view="analytics-view">
+                                <i data-lucide="bar-chart-2"></i> Analytics
+                            </a>
+                            <a href="#" class="nav-item" data-view="profile-view">
+                                <i data-lucide="user"></i> Profile
+                            </a>
+                        </nav>
+                    <div class="sidebar-footer">
+                        <a href="#" id="logoutBtn"><i data-lucide="log-out"></i> Logout</a>
+                        <div class="footer-tag">   </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="main-content">
+                    <!-- Top Bar -->
+                    <header class="top-bar">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" placeholder="Search here...">
+                        </div>
+                        <div class="user-profile">
+                            <div class="notification-wrapper">
+                                <button type="button" class="notif-btn" id="notificationToggle" aria-label="Open notifications" aria-expanded="false" aria-controls="notificationPanel">
+                                    <i data-lucide="bell"></i>
+                                </button>
+                                <section class="notification-panel" id="notificationPanel" aria-label="Recent notifications" hidden>
+                                    <div class="notification-panel-header">
+                                        <strong>Recent activity</strong>
+                                        <span>Latest food checks</span>
+                                    </div>
+                                    <div class="notification-content" id="notificationContent" aria-live="polite">
+                                        <p>Sign in to see recent activity.</p>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="profile-info">
+                                <img src="https://i.pravatar.cc/150?img=32" alt="User">
+                                <span>Vaishnavi</span>
+                                <i data-lucide="chevron-down"></i>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Dashboard Home View -->
+                    <div id="dashboard-home" class="sub-view active">
+                        <div class="welcome-banner">
+                            <div class="welcome-text">
+                                <h2>Hello, <span id="dashboard-user-name">Vaishnavi</span>! 👋</h2>
+                                <p>Your freshness checks, all in one place.</p>
+                            </div>
+                        </div>
+
+                                    <div class="stats-grid">
+                                        <div class="stat-card">
+                                            <div class="stat-icon green" style="background: #DCFCE7; color: #16A34A;"><i data-lucide="check-circle"></i></div>
+                                            <div class="stat-details">
+                                                <p>Total Predictions</p>
+                                                <h3 data-stat="total">0</h3>
+                                            </div>
+                                        </div>
+                                        <div class="stat-card">
+                                            <div class="stat-icon yellow" style="background: #FFF7ED; color: #F59E0B;"><i data-lucide="leaf"></i></div>
+                                            <div class="stat-details">
+                                                <p>Fresh Food</p>
+                                                <h3 data-stat="fresh">0</h3>
+                                            </div>
+                                        </div>
+                                        <div class="stat-card">
+                                            <div class="stat-icon red" style="background: #FEF2F2; color: #EF4444;"><i data-lucide="alert-triangle"></i></div>
+                                            <div class="stat-details">
+                                                <p>Near Spoilage</p>
+                                                <h3 data-stat="near_spoilage">0</h3>
+                                            </div>
+                                        </div>
+                                        <div class="stat-card">
+                                            <div class="stat-icon purple" style="background: #F5F3FF; color: #7C3AED;"><i data-lucide="trash-2"></i></div>
+                                            <div class="stat-details">
+                                                <p>Spoiled</p>
+                                                <h3 data-stat="spoiled">0</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                        <div class="dashboard-grid">
+                            <!-- Chart Placeholder -->
+                            <div class="chart-container card">
+                                <div class="card-header">
+                                    <h3><i data-lucide="bar-chart-2"></i> Food Categories Analysis</h3>
+                                </div>
+                                <div class="chart-content">
+                                    <div class="donut-placeholder">
+                                        <div class="donut-inner">
+                                            <strong id="dashboard-total">0</strong>
+                                            <span>Total</span>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item" data-category="vegetables"><span class="dot green"></span> Vegetables <strong>0%</strong></div>
+                                        <div class="legend-item" data-category="fruits"><span class="dot yellow"></span> Fruits <strong>0%</strong></div>
+                                        <div class="legend-item" data-category="dairy"><span class="dot blue"></span> Dairy <strong>0%</strong></div>
+                                        <div class="legend-item" data-category="bakery"><span class="dot grey"></span> Bakery <strong>0%</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Prediction -->
+                            <div class="recent-prediction card">
+                                <div class="card-header">
+                                    <h3><i data-lucide="sparkles"></i> Recent Prediction</h3>
+                                    <a href="#" class="view-all" id="view-all-predictions">View All →</a>
+                                </div>
+                                <div id="recent-prediction-list" class="recent-prediction-list">
+                                    <p class="recent-empty">Your latest food check will appear here.</p>
+                                </div>
+                                <div id="recent-prediction-footer" class="prediction-footer">
+                                    <i data-lucide="sparkles" class="check-icon"></i>
+                                    <span>Run a prediction to see your latest result.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prediction History View -->
+                    <div id="history-view" class="sub-view">
+                        <div class="section-header">
+                            <h2><i data-lucide="history"></i> Prediction History</h2>
+                            <p>Review your recent food freshness checks</p>
+                        </div>
+                        <div class="history-card card">
+                            <div class="card-header">
+                                <h3><i data-lucide="clipboard-list"></i> Recent Checks</h3>
+                                <span class="history-count" id="history-count">0 records</span>
+                            </div>
+                            <div class="history-filters" role="search" aria-label="Filter prediction history">
+                                <label>
+                                    Search food
+                                    <input id="history-search" type="search" placeholder="e.g. Apple" autocomplete="off">
+                                </label>
+                                <label>
+                                    Prediction date
+                                    <input id="history-date" type="date">
+                                </label>
+                                <label>
+                                    Status
+                                    <select id="history-status">
+                                        <option value="all">All statuses</option>
+                                        <option value="Fresh">Fresh</option>
+                                        <option value="Near Spoilage">Near Spoilage</option>
+                                        <option value="Spoiled">Spoiled</option>
+                                    </select>
+                                </label>
+                                <button type="button" class="history-filter-clear" id="history-filter-clear">Clear filters</button>
+                            </div>
+                            <div class="history-table-wrap">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Food</th>
+                                            <th>Checked On</th>
+                                            <th>Shelf Life</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-rows">
+                                        <tr class="history-empty"><td colspan="5">Sign in and run a prediction to see history.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics View -->
+                    <div id="analytics-view" class="sub-view">
+                        <div class="section-header">
+                            <h2><i data-lucide="bar-chart-2"></i> Food Analytics</h2>
+                            <p>A quick summary of your food freshness predictions</p>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon green"><i data-lucide="scan"></i></div>
+                                <div class="stat-details"><p>Total Predictions</p><h3 data-stat="total">0</h3></div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon green"><i data-lucide="check-circle"></i></div>
+                                <div class="stat-details"><p>Fresh Food</p><h3 data-stat="fresh">0</h3></div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon yellow"><i data-lucide="alert-triangle"></i></div>
+                                <div class="stat-details"><p>Near Spoilage</p><h3 data-stat="near_spoilage">0</h3></div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon red"><i data-lucide="trash-2"></i></div>
+                                <div class="stat-details"><p>Spoiled</p><h3 data-stat="spoiled">0</h3></div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card">
+                                <div class="card-header"><h3><i data-lucide="pie-chart"></i> Food Categories</h3></div>
+                                <div class="analytics-category-layout">
+                                    <div class="analytics-category-donut" id="analytics-category-donut" role="img" aria-label="Food category distribution">
+                                        <div class="analytics-category-donut-center"><strong id="analytics-category-total">0</strong><span>Predictions</span></div>
+                                    </div>
+                                    <div class="analytics-categories">
+                                        <div class="analytics-row">
+                                            <div class="analytics-label"><span>Vegetables</span><strong data-category-percentage="vegetables">0%</strong></div>
+                                            <div class="progress-track"><span class="progress-green" data-category-bar="vegetables" style="width: 0%"></span></div>
+                                        </div>
+                                        <div class="analytics-row">
+                                            <div class="analytics-label"><span>Fruits</span><strong data-category-percentage="fruits">0%</strong></div>
+                                            <div class="progress-track"><span class="progress-orange" data-category-bar="fruits" style="width: 0%"></span></div>
+                                        </div>
+                                        <div class="analytics-row">
+                                            <div class="analytics-label"><span>Dairy</span><strong data-category-percentage="dairy">0%</strong></div>
+                                            <div class="progress-track"><span class="progress-blue" data-category-bar="dairy" style="width: 0%"></span></div>
+                                        </div>
+                                        <div class="analytics-row">
+                                            <div class="analytics-label"><span>Bakery</span><strong data-category-percentage="bakery">0%</strong></div>
+                                            <div class="progress-track"><span class="progress-purple" data-category-bar="bakery" style="width: 0%"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card">
+                                <div class="card-header"><h3><i data-lucide="activity"></i> Freshness Overview</h3></div>
+                                <div class="analytics-freshness">
+                                    <div class="analytics-freshness-ring"><span id="analytics-freshness-percent">0%</span></div>
+                                    <div class="analytics-freshness-copy">
+                                        <strong>Fresh food</strong>
+                                        <span id="analytics-freshness-count">0 of 0 checks</span>
+                                    </div>
+                                </div>
+                                <p class="analytics-note">Keep checking storage conditions to reduce food waste.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile View -->
+                    <div id="profile-view" class="sub-view">
+                        <div class="section-header">
+                            <h2><i data-lucide="user-round"></i> My Profile</h2>
+                            <p>Your FoodFresh AI account details</p>
+                        </div>
+                        <div class="profile-card card">
+                            <div class="profile-summary">
+                                <div class="profile-avatar"><i data-lucide="user-round"></i></div>
+                                <div>
+                                    <h3 id="profile-name">Vaishnavi</h3>
+                                    <p>FoodFresh AI member</p>
+                                </div>
+                            </div>
+                            <div class="profile-details">
+                                <div><span>Email address</span><strong id="profile-email">Not available</strong></div>
+                                <div><span>Account status</span><strong class="account-active"><i data-lucide="check-circle"></i> Active</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Predict Food View -->
+                    <div id="predict-food" class="sub-view">
+                        <div class="prediction-layout card">
+                            <form class="prediction-form" id="predictionForm">
+                                    <div class="form-grid">
+                                        <div class="input-box">
+                                            <label>Food Type</label>
+                                            <select id="foodType" name="food_type" required>
+                                                <option value="tomato">🍅 Tomato</option>
+                                                <option value="apple">🍎 Apple</option>
+                                                <option value="broccoli">🥦 Broccoli</option>
+                                                <option value="carrot">🥕 Carrot</option>
+                                                <option value="banana">🍌 Banana</option>
+                                                <option value="orange">🍊 Orange</option>
+                                                <option value="cucumber">🥒 Cucumber</option>
+                                                <option value="milk">🥛 Milk</option>
+                                                <option value="bread">🍞 Bread</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-box">
+                                            <label>Temperature (°C)</label>
+                                            <div class="i-with-icon">
+                                                <i data-lucide="thermometer" style="color: #EF4444;"></i>
+                                                <input id="temperature" name="temperature" type="number" min="-20" max="60" step="0.5" value="4" required>
+                                            </div>
+                                        </div>
+                                        <div class="input-box">
+                                            <label>Humidity (%)</label>
+                                            <div class="i-with-icon">
+                                                <i data-lucide="droplets" style="color: #3B82F6;"></i>
+                                                <input id="humidity" name="humidity" type="number" min="0" max="100" value="65" required>
+                                            </div>
+                                        </div>
+                                        <div class="input-box">
+                                            <label>Storage Days</label>
+                                            <div class="i-with-icon">
+                                                <i data-lucide="calendar" style="color: #10B981;"></i>
+                                                <input id="storageDays" name="storage_days" type="number" min="0" max="365" value="2" required>
+                                            </div>
+                                        </div>
+                                        <div class="input-box">
+                                            <label>Packaging Type</label>
+                                            <select id="packagingType" name="packaging_type">
+                                                <option value="plastic">📦 Plastic</option>
+                                                <option value="paper">📄 Paper</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-box">
+                                            <label>Storage Condition</label>
+                                            <select id="storageCondition" name="storage_condition">
+                                                <option value="refrigerated">❄️ Refrigerated</option>
+                                                <option value="room">🏠 Room Temp</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-box">
+                                            <label>Initial Freshness</label>
+                                            <select id="initialFreshness" name="initial_freshness">
+                                                <option value="fresh">🌿 Fresh</option>
+                                                <option value="old">🍂 Old</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                <button type="submit" class="predict-now-btn">
+                                    <i data-lucide="search"></i> Predict Now
+                                </button>
+                            </form>
+                            <div class="preview-img">
+                                <img src="{{ url_for('static', filename='images/tomato-salad.jpg') }}" alt="Fresh tomatoes">
+                                <span class="food-preview-label" id="food-preview-label">Tomato</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result View -->
+                    <div id="result-view" class="sub-view">
+                        <div class="section-header">
+                             <h2><i data-lucide="check-circle"></i> Prediction Result</h2>
+                        </div>
+                        <div class="result-layout card">
+                            <div class="result-visualization">
+                                <div class="risk-meter">
+                                    <svg viewBox="0 0 100 100">
+                                        <path d="M 10,50 A 40,40 0 1,1 90,50" fill="none" stroke="#26364B" stroke-width="8" stroke-linecap="round"/>
+                                        <path id="risk-meter-fill" d="M 10,50 A 40,40 0 1,1 90,50" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round"/>
+                                        <defs>
+                                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#FBBF24" />
+                                                <stop offset="100%" stop-color="#F97316" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="meter-text">
+                                        <h3 id="resultRiskScore">--%</h3>
+                                        <p>Spoilage Risk</p>
+                                    </div>
+                                </div>
+                                <details class="risk-breakdown">
+                                    <summary>Why this score?</summary>
+                                    <p id="risk-breakdown-intro">Run a prediction to see which inputs contributed to this estimate.</p>
+                                    <ul id="risk-breakdown-list"></ul>
+                                    <p class="risk-breakdown-note">Packaging is recorded but not included in this demo's score. This estimate is not a food-safety test.</p>
+                                </details>
+                                <div class="result-details">
+                                    <div class="res-item">
+                                        <i data-lucide="calendar"></i>
+                                        <div>
+                                            <p>Remaining Shelf Life</p>
+                                            <h4 id="resultShelfLife">--</h4>
+                                        </div>
+                                    </div>
+                                    <div class="res-item">
+                                        <i data-lucide="check-circle"></i>
+                                        <div>
+                                            <p>Status</p>
+                                            <h4 id="resultStatus">--</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="recommendation-box" style="background: #E8F8E9; border: 1px solid #C6EBCB; padding: 20px; border-radius: 16px; margin-top: 24px; display: flex; gap: 15px;">
+                                    <i data-lucide="lightbulb" style="color: #166534; width: 32px; height: 32px;"></i>
+                                    <div>
+                                        <strong style="color: #166534; display: block; margin-bottom: 4px;">Recommendation:</strong>
+                                        <p id="resultRecommendation" style="color: #166534; font-weight: 500;">Run a prediction to receive a recommendation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-img">
+                                <img id="resultFoodImage" src="{{ url_for('static', filename='images/tomato-salad.jpg') }}" alt="Fresh tomatoes">
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button class="action-btn back" onclick="showSubView('predict-food')">
+                                <i data-lucide="arrow-left"></i> Check Another Food
+                            </button>
+                            <button type="button" class="action-btn download" id="downloadReportBtn">
+                                <i data-lucide="download"></i> Download Report
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Initialize Lucide icons after DOM load
+        lucide.createIcons();
+    </script>
+</body>
+</html>

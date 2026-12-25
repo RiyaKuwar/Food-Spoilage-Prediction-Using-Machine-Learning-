@@ -1,0 +1,15 @@
+FoodFresh AI - Prediction Report
+Food: Banana
+Temperature: 4 °C
+Humidity: 65%
+Storage duration: 2 days
+Storage condition: undefined
+Packaging: undefined
+Initial freshness: undefined
+Spoilage risk estimate: 34%
+Status: Fresh
+Estimated remaining shelf life: 4 Days
+Recommendation: Continue storing under suitable conditions and check before use.
+Checked: 12/25/2026, 7:36:04 PM
+
+Note: This is a rule-based estimate for demonstration, not a food-safety test.
